@@ -1,4 +1,3 @@
-// Your code here.
 const slider = document.querySelector('.items');
 
 let isDown = false;
@@ -8,7 +7,7 @@ let scrollLeft;
 slider.addEventListener('mousedown', (e) => {
   isDown = true;
   slider.classList.add('active');
-  startX = e.pageX - slider.offsetLeft;
+  startX = e.pageX;
   scrollLeft = slider.scrollLeft;
 });
 
@@ -23,9 +22,9 @@ slider.addEventListener('mouseup', () => {
 });
 
 slider.addEventListener('mousemove', (e) => {
-  if (!isDown) return; // stop if not dragging
+  if (!isDown) return;
   e.preventDefault();
-  const x = e.pageX - slider.offsetLeft;
-  const walk = (x - startX) * 2; // speed multiplier
+
+  const walk = (e.pageX - startX) * 2; // movement
   slider.scrollLeft = scrollLeft - walk;
 });
