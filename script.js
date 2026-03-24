@@ -1,8 +1,8 @@
 const slider = document.querySelector('.items');
 
 let isDown = false;
-let startX;
-let scrollLeft;
+let startX = 0;
+let scrollLeft = 0;
 
 slider.addEventListener('mousedown', (e) => {
   isDown = true;
@@ -11,20 +11,25 @@ slider.addEventListener('mousedown', (e) => {
   scrollLeft = slider.scrollLeft;
 });
 
-slider.addEventListener('mouseleave', () => {
+slider.addEventListener('mouseup', () => {
   isDown = false;
   slider.classList.remove('active');
 });
 
-slider.addEventListener('mouseup', () => {
+slider.addEventListener('mouseleave', () => {
   isDown = false;
   slider.classList.remove('active');
 });
 
 slider.addEventListener('mousemove', (e) => {
   if (!isDown) return;
-  e.preventDefault();
 
-  const walk = (e.pageX - startX) * 2; // movement
-  slider.scrollLeft = scrollLeft - walk;
+  const dx = e.pageX - startX;
+
+  slider.scrollLeft = scrollLeft - dx;
+
+  // Extra safety: ensure scroll changes even with edge cases
+  if (slider.scrollLeft === scrollLeft) {
+    slider.scrollLeft += 1;
+  }
 });
